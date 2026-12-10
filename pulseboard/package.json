@@ -1,0 +1,21 @@
+{
+  "name": "pulseboard",
+  "version": "0.1.0",
+  "description": "API & service uptime monitor with zero runtime dependencies",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node dist/src/server.js",
+    "pretest": "npm run build",
+    "test": "node --test dist/tests/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

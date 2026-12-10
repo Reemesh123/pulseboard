@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+  <title>Pulseboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0e16'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#161e2f"/>
+          <path d="M4 17h6l3-8 5 15 3-7h7" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Pulseboard</span>
+      </div>
+      <div class="conn" id="conn" data-state="connecting">
+        <span class="conn-dot"></span>
+        <span id="conn-text">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <noscript><p class="empty">Pulseboard needs JavaScript to talk to its API.</p></noscript>
+
+    <section class="summary" aria-label="Summary">
+      <article class="stat">
+        <span class="stat-label">Total Targets</span>
+        <strong class="stat-value" id="stat-total">–</strong>
+        <span class="stat-sub" id="stat-total-sub">&nbsp;</span>
+      </article>
+      <article class="stat" data-tone="up">
+        <span class="stat-label">Online</span>
+        <strong class="stat-value" id="stat-up">–</strong>
+        <span class="stat-sub" id="stat-up-sub">&nbsp;</span>
+      </article>
+      <article class="stat" data-tone="down" id="stat-down-card">
+        <span class="stat-label">Down</span>
+        <strong class="stat-value" id="stat-down">–</strong>
+        <span class="stat-sub" id="stat-down-sub">&nbsp;</span>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Avg Latency</span>
+        <strong class="stat-value" id="stat-latency">–</strong>
+        <span class="stat-sub" id="stat-latency-sub">&nbsp;</span>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="add-title">
+      <h2 id="add-title">Add Endpoint</h2>
+      <form id="add-form" class="add-form">
+        <label class="field">
+          <span>Name</span>
+          <input name="name" type="text" maxlength="80" placeholder="Production API" autocomplete="off">
+        </label>
+        <label class="field field-url">
+          <span>URL</span>
+          <input name="url" type="url" required placeholder="https://api.example.com/health" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="field">
+          <span>Timeout (ms)</span>
+          <input name="timeoutMs" type="number" required min="100" max="60000" value="5000" inputmode="numeric">
+        </label>
+        <label class="field">
+          <span>Retries</span>
+          <input name="retries" type="number" required min="0" max="5" value="1" inputmode="numeric">
+        </label>
+        <button class="btn btn-primary" id="add-submit" type="submit">Add endpoint</button>
+      </form>
+      <p class="form-error" id="form-error" role="alert"></p>
+    </section>
+
+    <section aria-labelledby="targets-title">
+      <div class="section-head">
+        <h2 id="targets-title">Endpoints</h2>
+        <button class="btn btn-ghost" id="check-all" type="button">Check All Now</button>
+      </div>
+      <div class="targets" id="targets"></div>
+      <p class="empty" id="targets-empty">Loading endpoints…</p>
+    </section>
+
+    <section aria-labelledby="incidents-title">
+      <div class="section-head">
+        <h2 id="incidents-title">Recent Incidents</h2>
+      </div>
+      <ul class="incidents" id="incidents"></ul>
+      <p class="empty" id="incidents-empty">Loading incidents…</p>
+    </section>
+  </main>
+
+  <footer class="wrap page-foot">Auto-refreshes every 10 seconds</footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</body>
+</html>
