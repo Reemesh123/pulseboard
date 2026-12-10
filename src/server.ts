@@ -264,7 +264,7 @@ async function main(): Promise<void> {
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
 
-  server.listen(port, () => {
+  server.listen(port, '0.0.0.0', () => {
     console.log(`pulseboard listening on http://localhost:${port}`);
     console.log(`data: ${dataFile} | interval: ${intervalMs}ms`);
   });
